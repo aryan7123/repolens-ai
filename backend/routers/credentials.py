@@ -1,12 +1,11 @@
 import os
-import hashlib
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 from database.conn import get_db
-from auth.auth import create_access_token, verify_password
+from auth.auth import create_access_token, hash_password, verify_password
 from models import User
 from schemas.user import SignupCredentials, LoginCredentials
 
@@ -15,10 +14,6 @@ load_dotenv()
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
 FRONTEND_URL = os.getenv("FRONTEND_URL")
-
-def hash_token(token: str) -> str:
-    return hashlib.sha256(token.encode()).hexdigest()
-
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 def register(data: SignupCredentials, db: Session = Depends(get_db)):
@@ -52,7 +47,7 @@ def register(data: SignupCredentials, db: Session = Depends(get_db)):
             detail="Email already exists"
         )
     
-    user = User(name=name, email=email, password=hash_token(password))
+    user = User(name=name, email=email, password=hash_password(password))
     
     db.add(user)
     db.commit()

@@ -1,8 +1,10 @@
 "use client";
+
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { clearToken } from "@/lib/session";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
@@ -12,12 +14,17 @@ const links = [
   { href: "/tests", label: "Generate tests" },
   { href: "/docs", label: "Generate docs" },
   { href: "/debug", label: "Debug an error" },
-  { href: "/login", label: "Log out" },
 ];
 
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
+  const router = useRouter();
+
+  const logout = () => {
+    clearToken();
+    router.push("/login");
+  };
 
   return (
     <>
@@ -37,6 +44,9 @@ export default function Sidebar() {
             </li>
           ))}
         </ul>
+        <button onClick={logout} className="mt-1 block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-stone-100">
+          Log out
+        </button>
       </nav>
     </>
   );
