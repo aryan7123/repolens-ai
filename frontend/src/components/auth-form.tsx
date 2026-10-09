@@ -1,27 +1,50 @@
 "use client";
-import Link from "next/link";
+
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Link from "next/link";
+
+import { api } from "@/lib/api";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const isSignup = mode === "signup";
 
+  const togglePassword = () => {
+    setShowPassword((prev) => !prev);
+  }
+
   const submit = useMutation({
-    // TODO when FastAPI is ready: mutationFn: () => api(`/auth/${mode}`, form)  (import { api } from "@/lib/api")
     mutationFn: async () => {
-      if (form.password.length < 8) throw new Error("Password must be at least 8 characters");
-      return form;
+      if(isSignup && !form.name) return Promise.reject({ message: "Name is required" })
+      if(!form.email) return Promise.reject({ message: "Email is required" })
+      if(!form.password) return Promise.reject({ message: "Password is required" })
+
+      return api<{ message: string; access_token: string; }>(isSignup ? "/auth/register" : "/auth/login", form);
     },
-    onSuccess: () => router.push("/dashboard"),
+    onSuccess: () => setTimeout(() => {
+      router.push("/dashboard");
+    }, 1000),
   });
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
+
+  useEffect(() => {
+    if (submit.error) {
+      const timer = setTimeout(() => {
+        submit.reset();
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [submit.error]);
 
   return (
     <div className="w-full max-w-sm">
@@ -34,17 +57,24 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         {isSignup && (
           <div className="space-y-1.5">
             <Label htmlFor="name">Name</Label>
-            <Input id="name" required value={form.name} onChange={set("name")} autoComplete="name" />
+            <Input id="name" value={form.name} onChange={set("name")} autoComplete="name" />
           </div>
         )}
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" required value={form.email} onChange={set("email")} autoComplete="email" />
+          <Input id="email" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
         </div>
-        <div className="space-y-1.5">
+        <div className="relative space-y-1.5">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" required value={form.password} onChange={set("password")}
+          <Input id="password" type={showPassword ? "text" : "password"} value={form.password} onChange={set("password")}
             autoComplete={isSignup ? "new-password" : "current-password"} />
+          <button
+            type="button"
+            onClick={togglePassword}
+            className="absolute top-[25px] right-0 flex items-center pr-3 text-sm text-stone-600 hover:text-stone-900"
+          >
+            {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+          </button>
         </div>
         {submit.error && <p role="alert" className="text-sm text-red-700">{submit.error.message}</p>}
         <Button type="submit" className="w-full" disabled={submit.isPending}>

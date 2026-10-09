@@ -1,0 +1,88 @@
+import os
+import hashlib
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from dotenv import load_dotenv
+from database.conn import get_db
+from auth.auth import create_access_token, verify_password
+from models import User
+from schemas.user import SignupCredentials, LoginCredentials
+
+load_dotenv()
+
+router = APIRouter(prefix="/auth", tags=["Auth"])
+
+FRONTEND_URL = os.getenv("FRONTEND_URL")
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+@router.post("/register", status_code=status.HTTP_201_CREATED)
+def register(data: SignupCredentials, db: Session = Depends(get_db)):
+    email = data.email.strip().lower()
+    name = data.name.strip()
+    password = data.password.strip()
+    
+    if not email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email is required"
+        )
+    if not name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Name is required"
+        )
+    if not password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password is required"
+        )
+    if len(password) < 8:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be at least 8 characters long"
+        )
+    if db.scalar(select(User).where(User.email == email)):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email already exists"
+        )
+    
+    user = User(name=name, email=email, password=hash_token(password))
+    
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    
+    return { "message": "User registered successfully", "access_token": create_access_token(user.id) }
+
+
+@router.post("/login", status_code=status.HTTP_200_OK)
+def login(data: LoginCredentials, db: Session = Depends(get_db)):
+    email = data.email.strip().lower()
+    password = data.password.strip()
+    
+    if not email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email is required"
+        )
+    if not password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password is required"
+        )
+    
+    user = db.scalar(select(User).where(User.email == email))
+    
+    if not user or not verify_password(password, user.password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+    
+    return { "message": "Login successful", "access_token": create_access_token(user.id) }
