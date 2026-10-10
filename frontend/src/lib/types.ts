@@ -1,0 +1,19 @@
+import type { Finding } from "@/lib/mock";
+
+export type { Finding };
+
+export type Repo = {
+  id: number;
+  url: string;
+  owner: string;
+  name: string;
+  created_at: string;
+};
+
+export type Report = {
+  analyzed_at: string;
+  file_count: number;
+  route_count: number;
+  scores: { name: string; score: number }[];
+  findings: Finding[];
+};

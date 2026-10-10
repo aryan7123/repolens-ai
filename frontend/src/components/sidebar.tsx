@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { Menu, X } from "lucide-react";
 import { clearToken } from "@/lib/session";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/repos", label: "Repositories" },
   { href: "/reviews", label: "PR review" },
   { href: "/explain", label: "Explain code" },
   { href: "/architecture", label: "Architecture" },
@@ -16,7 +17,7 @@ const links = [
   { href: "/debug", label: "Debug an error" },
 ];
 
-export default function Sidebar() {
+function SidebarContent() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   const router = useRouter();
@@ -50,4 +51,16 @@ export default function Sidebar() {
       </nav>
     </>
   );
+}
+
+export default function Sidebar() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-64 animate-pulse rounded-lg bg-stone-100" />
+      }
+    >
+      <SidebarContent />
+    </Suspense>
+  )
 }

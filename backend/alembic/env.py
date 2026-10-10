@@ -7,7 +7,7 @@ from sqlalchemy import pool
 from alembic import context
 
 from database.conn import Base
-from models import User
+from models import User, Repository, Report
 
 load_dotenv()
 
