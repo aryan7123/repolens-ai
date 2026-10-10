@@ -24,5 +24,5 @@ class Report(Base):
     findings: Mapped[list] = mapped_column(JSONB, nullable=False, default=list)
 
     analyzed_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
+        DateTime(timezone=True), default=datetime.now
     )
