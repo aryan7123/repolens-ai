@@ -17,19 +17,20 @@ def _get(url: str, raw: bool = False):
     if res.status_code == 404:
         return None
     if res.status_code in (403, 429):
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "GitHub rate limit reached. Try again later.")
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="GitHub rate limit reached. Try again later.")
     res.raise_for_status()
+    
     return res
 
 
 def get_file_paths(owner: str, name: str) -> list[str]:
-    """List every file path in the repo's default branch."""
     repo = _get(f"{API}/repos/{owner}/{name}")
     if repo is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Repository not found on GitHub (is it private?)")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Repository not found on GitHub (is it private?)")
 
     branch = repo.json()["default_branch"]
     tree = _get(f"{API}/repos/{owner}/{name}/git/trees/{branch}?recursive=1")
+    
     return [item["path"] for item in tree.json()["tree"] if item["type"] == "blob"]
 
 
@@ -40,4 +41,5 @@ def get_files(owner: str, name: str, paths: list[str]) -> dict[str, str]:
         res = _get(f"{API}/repos/{owner}/{name}/contents/{path}", raw=True)
         if res:
             files[path] = res.text
+            
     return files

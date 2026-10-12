@@ -14,7 +14,6 @@ def dependency_files(paths: list[str]) -> list[str]:
 
 
 def route_files(paths: list[str]) -> list[str]:
-    # Keep this small to stay within GitHub's rate limit
     return [p for p in paths if p.endswith(".py") and ("route" in p or p.endswith(("main.py", "app.py")))][:10]
 
 
@@ -47,7 +46,7 @@ def analyze_dependencies(files: dict[str, str]) -> tuple[int | None, list[dict]]
         try:
             deps = _requirements(text) if path.endswith("requirements.txt") else _package_json(text)
         except ValueError:
-            continue  # broken package.json, skip it
+            continue
 
         loose = [name for name, ok in deps if not ok]
         total += len(deps)

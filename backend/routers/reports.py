@@ -60,7 +60,9 @@ def analyze_repo(
         scores=[{"name": "Dependencies", "score": score}] if score is not None else [],
         findings=findings,
     )
+    
     db.add(report)
     db.commit()
     db.refresh(report)
+    
     return report
