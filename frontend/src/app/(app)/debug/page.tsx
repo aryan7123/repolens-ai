@@ -14,7 +14,7 @@ export default function DebugPage() {
       <h1 className="text-2xl font-semibold">Debug an error</h1>
 
       <textarea value={error} onChange={(e) => setError(e.target.value)} rows={5} aria-label="Error message or stack trace"
-        className="w-full rounded-md border bg-white p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
+        className="w-full rounded-md border bg-card p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
       <Button onClick={() => debug.mutate(error)} disabled={debug.isPending || !error.trim()}>
         {debug.isPending ? "Searching the repository…" : "Find likely causes"}
       </Button>
@@ -27,8 +27,8 @@ export default function DebugPage() {
               <ul className="divide-y">
                 {result.causes.map((c) => (
                   <li key={c.title} className="py-3">
-                    <p className="font-medium">{c.title} <span className="text-sm font-normal text-stone-600">({c.confidence} confidence)</span></p>
-                    <p className="text-sm text-stone-600">Evidence: {c.evidence}</p>
+                    <p className="font-medium">{c.title} <span className="text-sm font-normal text-muted-foreground">({c.confidence} confidence)</span></p>
+                    <p className="text-sm text-muted-foreground">Evidence: {c.evidence}</p>
                   </li>
                 ))}
               </ul>

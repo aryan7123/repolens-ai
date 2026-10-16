@@ -17,7 +17,7 @@ async function Report({ params }: { params: Params }) {
 
 export default function RepoReportPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="h-40 animate-pulse rounded-lg bg-stone-200" />}>
+    <Suspense fallback={<div className="h-40 animate-pulse rounded-lg bg-muted" />}>
       <Report params={params} />
     </Suspense>
   );

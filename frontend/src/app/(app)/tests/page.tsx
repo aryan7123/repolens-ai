@@ -15,7 +15,7 @@ export default function TestsPage() {
       <h1 className="text-2xl font-semibold">Generate tests</h1>
 
       <textarea value={code} onChange={(e) => setCode(e.target.value)} rows={6} aria-label="Code to test"
-        className="w-full rounded-md border bg-white p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
+        className="w-full rounded-md border bg-card p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
       <Button onClick={() => generate.mutate(code)} disabled={generate.isPending || !code.trim()}>
         {generate.isPending ? "Generating…" : "Generate tests"}
       </Button>
@@ -25,7 +25,7 @@ export default function TestsPage() {
           <div className="flex flex-wrap gap-2">
             {testTypes.map((t) => (
               <button key={t} onClick={() => setTab(t)}
-                className={`rounded-md border px-3 py-1.5 text-sm ${t === tab ? "border-teal-800 bg-teal-50 font-medium" : "bg-white"}`}>
+                className={`rounded-md border px-3 py-1.5 text-sm ${t === tab ? "border-teal-800 bg-teal-50 dark:bg-teal-950 font-medium" : "bg-card"}`}>
                 {t}
               </button>
             ))}

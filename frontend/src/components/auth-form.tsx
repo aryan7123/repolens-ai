@@ -51,7 +51,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="w-full max-w-sm">
       <h1 className="text-2xl font-semibold">{isSignup ? "Create your account" : "Welcome back"}</h1>
-      <p className="mt-1 text-sm text-stone-600">
+      <p className="mt-1 text-sm text-muted-foreground">
         {isSignup ? "Connect a repository and get a report in minutes." : "Log in to see your repository reports."}
       </p>
 
@@ -73,20 +73,20 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <button
             type="button"
             onClick={togglePassword}
-            className="absolute top-[25px] right-0 flex items-center pr-3 text-sm text-stone-600 hover:text-stone-900"
+            className="absolute top-[25px] right-0 flex items-center pr-3 text-sm text-muted-foreground hover:text-stone-900"
           >
             {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
           </button>
         </div>
-        {submit.error && <p role="alert" className="text-sm text-red-700">{submit.error.message}</p>}
+        {submit.error && <p role="alert" className="text-sm text-destructive">{submit.error.message}</p>}
         <Button type="submit" className="w-full" disabled={submit.isPending}>
           {submit.isPending ? "Please wait…" : isSignup ? "Create account" : "Log in"}
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-stone-600">
+      <p className="mt-6 text-sm text-muted-foreground">
         {isSignup ? "Already have an account?" : "New here?"}{" "}
-        <Link className="font-medium text-teal-800 underline underline-offset-4" href={isSignup ? "/login" : "/signup"}>
+        <Link className="font-medium text-teal-800 dark:text-teal-300 underline underline-offset-4" href={isSignup ? "/login" : "/signup"}>
           {isSignup ? "Log in" : "Create an account"}
         </Link>
       </p>

@@ -27,12 +27,12 @@ export default function ReposPage() {
                         {addRepo.isPending ? "Connecting…" : "Connect repo"}
                     </Button>
                 </form>
-                {addRepo.error && <p role="alert" className="mt-2 text-sm text-red-700">{addRepo.error.message}</p>}
+                {addRepo.error && <p role="alert" className="mt-2 text-sm text-destructive">{addRepo.error.message}</p>}
             </div>
 
-            {isLoading && <div className="h-24 animate-pulse rounded-lg bg-stone-200" />}
-            {error && <p role="alert" className="text-sm text-red-700">{error.message}</p>}
-            {repos?.length === 0 && <p className="text-stone-600">No repositories yet. Paste a GitHub URL above to start.</p>}
+            {isLoading && <div className="h-24 animate-pulse rounded-lg bg-muted" />}
+            {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
+            {repos?.length === 0 && <p className="text-muted-foreground">No repositories yet. Paste a GitHub URL above to start.</p>}
 
             <ul className="space-y-3">
                 {repos?.map((repo) => (
@@ -41,9 +41,9 @@ export default function ReposPage() {
                             <CardContent className="flex items-center justify-between gap-4 pt-6">
                                 <div className="min-w-0">
                                     <p className="truncate font-medium">{repo.owner}/{repo.name}</p>
-                                    <p className="text-sm text-stone-600">Added {new Date(repo.created_at).toLocaleDateString()}</p>
+                                    <p className="text-sm text-muted-foreground">Added {new Date(repo.created_at).toLocaleDateString()}</p>
                                 </div>
-                                <Link href={`/repos/${repo.id}`} className="shrink-0 text-sm font-medium text-teal-800 underline underline-offset-4">
+                                <Link href={`/repos/${repo.id}`} className="shrink-0 text-sm font-medium text-teal-800 dark:text-teal-300 underline underline-offset-4">
                                     View report
                                 </Link>
                             </CardContent>

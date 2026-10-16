@@ -21,7 +21,7 @@ export default function ExplainPage() {
       <h1 className="text-2xl font-semibold">Explain code</h1>
 
       <textarea value={code} onChange={(e) => setCode(e.target.value)} rows={6} aria-label="Code to explain"
-        className="w-full rounded-md border bg-white p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
+        className="w-full rounded-md border bg-card p-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-teal-700" />
       <Button onClick={() => explain.mutate(code)} disabled={explain.isPending || !code.trim()}>
         {explain.isPending ? "Explaining…" : "Explain this code"}
       </Button>

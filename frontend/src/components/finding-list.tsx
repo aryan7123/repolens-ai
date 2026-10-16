@@ -11,7 +11,7 @@ export default function FindingList({ findings }: { findings: Finding[] }) {
           <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${color[f.level]}`} aria-label={label[f.level]} />
           <div>
             <p className="font-medium">{f.title}</p>
-            <p className="text-sm text-stone-600">Evidence: {f.evidence}</p>
+            <p className="text-sm text-muted-foreground">Evidence: {f.evidence}</p>
           </div>
         </li>
       ))}

@@ -16,7 +16,7 @@ export default function DocsPage() {
       <div className="flex flex-wrap gap-2">
         {docTypes.map((t) => (
           <button key={t} onClick={() => setType(t)}
-            className={`rounded-md border px-3 py-1.5 text-sm ${t === type ? "border-teal-800 bg-teal-50 font-medium" : "bg-white"}`}>
+            className={`rounded-md border px-3 py-1.5 text-sm ${t === type ? "border-teal-800 bg-teal-50 dark:bg-teal-950 font-medium" : "bg-card"}`}>
             {t}
           </button>
         ))}

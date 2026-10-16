@@ -9,15 +9,15 @@ export default function ArchitecturePage() {
     <div className="space-y-8">
       <h1 className="text-2xl font-semibold">Architecture</h1>
 
-      {isLoading && <div className="h-32 animate-pulse rounded-lg bg-stone-200" />}
+      {isLoading && <div className="h-32 animate-pulse rounded-lg bg-muted" />}
 
       {/* Layers stack on mobile and sit in a row on desktop. The arrow rotates with them. */}
       <div className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
         {data?.layers.map((layer, i) => (
           <div key={layer.name} className="flex flex-col items-center gap-2 md:flex-1 md:flex-row">
-            <div className="w-full rounded-lg border bg-white p-4 text-center">
+            <div className="w-full rounded-lg border bg-card p-4 text-center">
               <p className="font-medium">{layer.name}</p>
-              <p className="text-sm text-stone-600">{layer.detail}</p>
+              <p className="text-sm text-muted-foreground">{layer.detail}</p>
             </div>
             {i < data.layers.length - 1 && <span aria-hidden className="text-stone-400 max-md:rotate-90">→</span>}
           </div>
@@ -32,7 +32,7 @@ export default function ArchitecturePage() {
               {data.bottlenecks.map((b) => (
                 <li key={b.title} className="py-3">
                   <p className="font-medium">{b.title}</p>
-                  <p className="text-sm text-stone-600">Evidence: {b.evidence}</p>
+                  <p className="text-sm text-muted-foreground">Evidence: {b.evidence}</p>
                 </li>
               ))}
             </ul>

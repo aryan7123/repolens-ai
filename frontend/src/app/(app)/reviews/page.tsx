@@ -16,13 +16,13 @@ export default function ReviewsPage() {
       <div className="flex flex-wrap gap-2">
         {prs?.map((p) => (
           <button key={p.number} onClick={() => setSelected(p.number)}
-            className={`rounded-md border px-3 py-2 text-sm ${p.number === selected ? "border-teal-800 bg-teal-50 font-medium" : "bg-white"}`}>
+            className={`rounded-md border px-3 py-2 text-sm ${p.number === selected ? "border-teal-800 bg-teal-50 dark:bg-teal-950 font-medium" : "bg-card"}`}>
             #{p.number} {p.title}
           </button>
         ))}
       </div>
 
-      {isLoading && <div className="h-40 animate-pulse rounded-lg bg-stone-200" />}
+      {isLoading && <div className="h-40 animate-pulse rounded-lg bg-muted" />}
       {pr && (
         <Card>
           <CardHeader><CardTitle>#{pr.number} {pr.title}</CardTitle></CardHeader>
