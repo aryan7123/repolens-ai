@@ -15,12 +15,13 @@ class Finding(BaseModel):
 
 
 class ReportResponse(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
     analyzed_at: datetime
     file_count: int
     route_count: int
     scores: list[Score]
     findings: list[Finding]
+    
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ReportPageResponse(BaseModel):

@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import credentials, repositories, reports, explain
+from routers import credentials, repositories, reports, explain, tests, debug
 
 load_dotenv()
 
@@ -28,6 +28,8 @@ app.include_router(credentials.router)
 app.include_router(repositories.router)
 app.include_router(reports.router)
 app.include_router(explain.router)
+app.include_router(tests.router)
+app.include_router(debug.router)
 
 @app.get("/")
 def root():
