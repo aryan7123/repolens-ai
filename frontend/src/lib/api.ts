@@ -3,10 +3,7 @@ import { redirect } from "next/navigation";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-export async function api<T>(
-  path: string,
-  body?: unknown
-): Promise<T> {
+export async function api<T>(path: string, body?: unknown): Promise<T> {
   const token = getToken();
 
   const res = await fetch(`${BASE}${path}`, {
@@ -26,10 +23,15 @@ export async function api<T>(
   }
 
   if (!res.ok) {
+    const detail = data?.detail;
     throw new Error(
-      typeof data?.detail === "string"
-        ? data.detail
-        : "Request failed"
+      typeof detail === "string"
+        ? detail
+        : Array.isArray(detail)
+          ? detail
+              .map((d) => `${d.loc?.slice(1).join(".")}: ${d.msg}`)
+              .join(", ")
+          : "Request failed",
     );
   }
 

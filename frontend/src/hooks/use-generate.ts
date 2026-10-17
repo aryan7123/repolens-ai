@@ -1,9 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { mockDocs, type DocType, type TestType, type DebugResult } from "@/lib/mock";
+import { type DocType, type TestType, type DebugResult } from "@/lib/mock";
 import { api } from "@/lib/api";
-
-// Mock responses for now. Replace each body with api("/tests"), api("/docs"), api("/debug").
-const wait = () => new Promise((r) => setTimeout(r, 600));
 
 export function useGenerateTests() {
   return useMutation({
@@ -14,7 +11,13 @@ export function useGenerateTests() {
 
 export function useGenerateDocs() {
   return useMutation({
-    mutationFn: async (type: DocType) => (await wait(), mockDocs[type]),
+    mutationFn: async ({ repoId, type }: { repoId: number; type: DocType }) =>
+      (
+        await api<{ content: string }>("/docs", {
+          repo_id: repoId,
+          doc_type: type,
+        })
+      ).content,
   });
 }
 
