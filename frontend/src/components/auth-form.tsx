@@ -46,7 +46,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
       return () => clearTimeout(timer);
     }
-  }, [submit.error]);
+  }, [submit, submit.error]);
 
   return (
     <div className="w-full max-w-sm">
@@ -84,7 +84,11 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-muted-foreground">
+      <p className="mt-5 text-sm text-muted-foreground">
+        {!isSignup && <Link className="font-medium text-teal-800 dark:text-teal-300 underline underline-offset-4" href="/forgot-password">Forgot Password?</Link>}
+      </p>
+
+      <p className="mt-3 text-sm text-muted-foreground">
         {isSignup ? "Already have an account?" : "New here?"}{" "}
         <Link className="font-medium text-teal-800 dark:text-teal-300 underline underline-offset-4" href={isSignup ? "/login" : "/signup"}>
           {isSignup ? "Log in" : "Create an account"}

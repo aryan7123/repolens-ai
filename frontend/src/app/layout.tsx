@@ -7,7 +7,10 @@ const font = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] }
 
 export const metadata: Metadata = { 
   title: "RepoLens", 
-  description: "AI engineering reports for GitHub repositories" 
+  description: "AI engineering reports for GitHub repositories",
+  icons: {
+    icon: "/repolens-logo.webp"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
