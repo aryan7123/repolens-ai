@@ -86,7 +86,7 @@ export const mockDocs: Record<DocType, string> = {
   "API docs": "## GET /users/{id}\nReturns one user.\n\n**Responses**\n- 200: user object\n- 404: user not found",
   Architecture: "## Architecture\nNext.js frontend -> FastAPI API -> services -> PostgreSQL.",
   Setup: "## Setup\n1. Clone the repo\n2. `npm install`\n3. `npm run dev`",
-  "Environment variables": "| Name | Purpose |\n|---|---|\n| NEXT_PUBLIC_API_URL | Base URL of the FastAPI server |",
+  "Environment variables": "| Name | Purpose |\n|---|---|\n| NEXT_API_URL | Base URL of the FastAPI server |",
 };
 
 // ---- AI debugging ----

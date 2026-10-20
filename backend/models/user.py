@@ -16,6 +16,10 @@ class User(Base):
         nullable=False,
     )
     password: Mapped[str] = mapped_column(String(255), nullable=False)
+    verification_code: Mapped[str] = mapped_column(String(255), nullable=True)
+    verfication_expiry: Mapped[datetime] = mapped_column(DateTime, default=datetime.now, nullable=True)
+    reset_password_code: Mapped[str] = mapped_column(String(255), nullable=True)
+    reset_expiry: Mapped[datetime] = mapped_column(DateTime, default=datetime.now, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.now,

@@ -13,7 +13,7 @@ Copy everything inside `src/` from this folder into your project's `src/`
 
 Create `.env.local`:
 ```
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_API_URL=http://localhost:8000
 ```
 
 Run `npm run dev` and open http://localhost:3000.

@@ -1,12 +1,27 @@
 import os
 import html
-import resend
+import mailtrap as mt
+import logging
 from fastapi import HTTPException, status
+from starlette.concurrency import run_in_threadpool
 from dotenv import load_dotenv
 
 load_dotenv()
 
-resend.api_key = os.getenv("RESEND_API_KEY")
+logger = logging.getLogger(__name__)
+
+MAILTRAP_API_KEY = os.getenv("MAILTRAP_API_KEY")
+IS_SANDBOX = os.getenv("MAILTRAP_USE_SANDBOX", "true").lower() == "true"
+INBOX_ID = os.getenv("MAILTRAP_INBOX_ID")
+
+if not MAILTRAP_API_KEY:
+  raise RuntimeError("MAILTRAP_API_KEY is not configured")
+
+client = mt.MailtrapClient(
+  token=MAILTRAP_API_KEY,
+  sandbox=IS_SANDBOX,
+  inbox_id=INBOX_ID
+)
 
 def build_password_reset_email(code: str) -> tuple[str, str]:
     safe_code = html.escape(code)
@@ -114,16 +129,25 @@ async def send_password_reset_email(
 ) -> str:
     html_body, text_body = build_password_reset_email(code)
 
-    params: resend.Emails.SendParams = {
-      "from": "Repo Lens <onboarding@resend.dev>",
-      "to": [recipient_email],
-      "subject": "Your Password Reset Code",
-      "html": html_body,
-      "text": text_body,
-    }
+    mail = mt.Mail(
+      sender=mt.Address(
+        email="hello@demomailtrap.co",
+        name="Repo Lens",
+      ),
+      to=[mt.Address(email=recipient_email)],
+      subject="Your Password Reset Code",
+      text=text_body,
+      html=html_body,
+    )
 
     try:
-      result = await resend.Emails.send_async(params)
-      return result["id"]
+      result = await run_in_threadpool(client.send, mail)
+
+      message_ids = result.get("message_ids", [])
+      if message_ids:
+        return message_ids[0]
+
+      return "accepted"
     except Exception:
-      raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Mail cannot be sent")
+      logger.exception("Failed to send password reset email")
+      raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Unable to send the password reset email")
