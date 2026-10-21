@@ -9,7 +9,12 @@ export const metadata: Metadata = {
   title: "RepoLens", 
   description: "AI engineering reports for GitHub repositories",
   icons: {
-    icon: "/repolens-logo.webp"
+    icon: [
+      {
+        url: "/repolens-logo.webp",
+        type: "image/x-icon"
+      }
+    ]
   }
 };
 

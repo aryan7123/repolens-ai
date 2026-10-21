@@ -5,11 +5,12 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from database.conn import get_db
 from models.user import User
 from schemas.forgot_password import SendEmailRequest
-from services.send_emails import send_password_reset_email
+from services.send_reset_code import send_password_reset_email
+from services.rate_limit import rate_limit
 
 router = APIRouter(prefix="/forgot-password", tags=["forgot-password"])
 
-@router.post("", status_code=status.HTTP_200_OK)
+@router.post("", status_code=status.HTTP_200_OK, dependencies=[Depends(rate_limit("forgot_password", 5, 60))])
 async def forgot_password(data: SendEmailRequest, db: Session = Depends(get_db)):
     email = data.email.strip().lower()
 

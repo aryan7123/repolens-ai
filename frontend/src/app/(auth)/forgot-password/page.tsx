@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
-import { useSendEmail } from "@/hooks/use-send-email";
+import { useSendResetCodeEmail } from "@/hooks/use-send-reset-code";
 
 type ForgotPasswordData = {
     email?: string;
@@ -28,7 +28,7 @@ const Page = () => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const { email, reset_code, password, confirm_password } = formData;
-    const { mutate: sendEmail, isPending, error, reset } = useSendEmail();
+    const { mutate: sendEmail, isPending, error, reset } = useSendResetCodeEmail();
 
     const togglePassword = () => {
         setShowPassword((prev) => !prev);

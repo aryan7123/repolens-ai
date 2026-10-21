@@ -12,3 +12,7 @@ export function getToken() {
 export function clearToken() {
   document.cookie = `${NAME}=; path=/; max-age=0`;
 }
+
+export function savePendingEmail(email: string) {
+  return sessionStorage.setItem("pending_email", email);
+}

@@ -29,6 +29,18 @@ def create_access_token(user_id: int) -> str:
     expires = datetime.now(timezone.utc) + timedelta(hours=TOKEN_HOURS)
     return jwt.encode({"sub": str(user_id), "exp": expires}, SECRET_KEY, algorithm=ALGORITHM)
 
+def hash_verification_code(code: str) -> str:
+    return bcrypt.hashpw(code.encode(), bcrypt.gensalt()).decode()
+
+def verify_verification_code(code: str, hashed: str) -> bool:
+    return bcrypt.checkpw(code.encode(), hashed.encode())
+
+def hash_reset_pass_code(code: str) -> str:
+    return bcrypt.hashpw(code.encode(), bcrypt.gensalt()).decode()
+
+def verify_reset_pass_code(code: str, hashed: str) -> bool:
+    return bcrypt.checkpw(code.encode(), hashed.encode())
+
 def get_current_user(
     creds: HTTPAuthorizationCredentials = Depends(bearer),
     db: Session = Depends(get_db)

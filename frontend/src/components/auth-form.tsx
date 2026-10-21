@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 import { api } from "@/lib/api";
-import { saveToken } from "@/lib/session";
+import { savePendingEmail } from "@/lib/session";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
@@ -30,9 +30,11 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
       return api<{ message: string; access_token: string; }>(isSignup ? "/auth/register" : "/auth/login", form);
     },
-    onSuccess: (data) => {
-      saveToken(data.access_token);
-      setTimeout(() => router.push("/dashboard"), 1000);
+    onSuccess: () => {
+      savePendingEmail(form.email);
+      setTimeout(() => {
+        router.push("/email-verification");
+      }, 2000);
     },
   });
 
