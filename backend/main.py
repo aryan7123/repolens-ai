@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import credentials, repositories, reports, explain, tests, debug, docs, forgot_password, verify_email
+from routers import credentials, repositories, reports, explain, tests, debug, docs, forgot_password, verify_email, architecture
 
 load_dotenv()
 
@@ -33,6 +33,7 @@ app.include_router(debug.router)
 app.include_router(docs.router)
 app.include_router(forgot_password.router)
 app.include_router(verify_email.router)
+app.include_router(architecture.router)
 
 @app.get("/")
 def root():

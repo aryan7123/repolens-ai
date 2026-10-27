@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Explanation, mockBottlenecks, mockLayers, mockPRs } from "@/lib/mock";
+import { Explanation, type Layer, type Bottleneck, mockPRs } from "@/lib/mock";
 import { api } from "@/lib/api";
 
 // Each hook returns mock data for now. Replace the body with api("/your/endpoint") later.
@@ -14,9 +14,10 @@ export function useExplain() {
   return useMutation({ mutationFn: (code: string) => api<Explanation>("/explain", { code }) });
 }
 
-export function useArchitecture() {
+export function useArchitecture(repoId?: number) {
   return useQuery({
-    queryKey: ["architecture"],
-    queryFn: async () => (await wait(), { layers: mockLayers, bottlenecks: mockBottlenecks }),
+    queryKey: ["architecture", repoId],
+    queryFn: () => api<{ layers: Layer[], bottlenecks: Bottleneck[] }>(`/repos/${repoId}/architecture`),
+    enabled: !!repoId
   });
 }
