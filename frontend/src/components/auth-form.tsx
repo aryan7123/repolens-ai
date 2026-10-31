@@ -24,9 +24,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   const submit = useMutation({
     mutationFn: async () => {
-      if(isSignup && !form.name) return Promise.reject({ message: "Name is required" })
-      if(!form.email) return Promise.reject({ message: "Email is required" })
-      if(!form.password) return Promise.reject({ message: "Password is required" })
+      if (isSignup && !form.name) return Promise.reject({ message: "Name is required" })
+      if (!form.email) return Promise.reject({ message: "Email is required" })
+      if (!form.password) return Promise.reject({ message: "Password is required" })
 
       return api<{ message: string; access_token: string; }>(isSignup ? "/auth/register" : "/auth/login", form);
     },
