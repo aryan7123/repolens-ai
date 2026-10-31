@@ -15,8 +15,6 @@ load_dotenv()
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
-FRONTEND_URL = os.getenv("FRONTEND_URL")
-
 @router.post("/register", status_code=status.HTTP_201_CREATED, dependencies=[Depends(rate_limit("register", 5, 60))])
 async def register(data: SignupCredentials, db: Session = Depends(get_db)):
     email = data.email.strip().lower()

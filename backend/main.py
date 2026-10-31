@@ -1,14 +1,27 @@
 import os
 from dotenv import load_dotenv
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import credentials, repositories, reports, explain, tests, debug, docs, forgot_password, verify_email, architecture
+from routers import (
+    credentials,
+    repositories,
+    reports,
+    explain,
+    tests,
+    debug,
+    docs,
+    forgot_password,
+    verify_email,
+    architecture,
+)
 
 load_dotenv()
 
-FRONTEND_URL = os.getenv("FRONTEND_URL")
-API = os.getenv("GITHUB_API")
+FRONTEND_URL = os.getenv("FRONTEND_URL", "")
+VERCEL_URL = os.getenv("VERCEL_URL", "")
+GITHUB_API = os.getenv("GITHUB_API", "")
 
 app = FastAPI(
     title="Repolens AI",
@@ -16,12 +29,18 @@ app = FastAPI(
     version="1.0.0"
 )
 
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in [FRONTEND_URL, VERCEL_URL, GITHUB_API, "http://localhost:3000"]
+    if origin and origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_URL, API],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
 
 app.include_router(credentials.router)
@@ -35,6 +54,7 @@ app.include_router(forgot_password.router)
 app.include_router(verify_email.router)
 app.include_router(architecture.router)
 
+
 @app.get("/")
 def root():
-    return { "message": "FastAPI server is running" }
+    return {"message": "FastAPI server is running"}
