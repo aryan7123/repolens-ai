@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/repolens-logo.webp",
-        type: "image/x-icon"
+        url: "/logo.png",
+        type: "image/png"
       }
-    ]
+    ],
   }
 };
 

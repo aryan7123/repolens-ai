@@ -33,7 +33,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
     onSuccess: () => {
       savePendingEmail(form.email);
       setTimeout(() => {
-        router.push("/email-verification");
+        if(isSignup) {
+          router.push("/email-verification");
+        }
       }, 2000);
     },
   });
