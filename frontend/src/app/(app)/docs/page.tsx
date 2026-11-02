@@ -19,14 +19,16 @@ export default function DocsPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Generate documentation</h1>
 
-      <select
-        value={selected ?? ""}
-        onChange={(e) => setRepoId(Number(e.target.value))}
-        aria-label="Repository"
-        className="rounded-md border bg-card p-2 text-sm"
-      >
-        {repos?.map((r) => <option key={r.id} value={r.id}>{r.owner}/{r.name}</option>)}
-      </select>
+      {repos && repos.length > 0 && (
+        <select
+          value={selected ?? ""}
+          onChange={(e) => setRepoId(Number(e.target.value))}
+          aria-label="Repository"
+          className="rounded-md border bg-card p-2 text-sm"
+        >
+          {repos?.map((r) => <option key={r.id} value={r.id}>{r.owner}/{r.name}</option>)}
+        </select>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {docTypes.map((t) => (

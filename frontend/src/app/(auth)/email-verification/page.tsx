@@ -66,7 +66,7 @@ const Page = () => {
                     </InputOTP>
                 </div>
                 {data?.message && (
-                    <p role="alert" className="text-sm text-destructive mt-2.5">{data?.message}</p>
+                    <p role="alert" className="text-sm text-green-500 mt-2.5">{data?.message}</p>
                 )}
                 {error && (
                     <p role="alert" className="text-sm text-destructive mt-2.5">{error.message}</p>
