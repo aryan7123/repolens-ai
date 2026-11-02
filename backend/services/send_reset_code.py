@@ -1,23 +1,22 @@
 import os
 import html
-import mailtrap as mt
 import logging
 from fastapi import HTTPException, status
 from starlette.concurrency import run_in_threadpool
 from dotenv import load_dotenv
+from mailersend import MailerSendClient, EmailBuilder
 
 load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-MAILTRAP_API_KEY = os.getenv("MAILTRAP_API_KEY")
+MAILERSEND_API_KEY = os.getenv("MAILERSEND_API_KEY")
+MAILERSEND_DOMAIN_NAME = os.getenv("MAILERSEND_DOMAIN_NAME")
 
-if not MAILTRAP_API_KEY:
-  raise RuntimeError("MAILTRAP_API_KEY is not configured")
+if not MAILERSEND_API_KEY:
+  raise RuntimeError("MAILERSEND_API_KEY is not configured")
 
-client = mt.MailtrapClient(
-  token=MAILTRAP_API_KEY,
-)
+ms = MailerSendClient(api_key=MAILERSEND_API_KEY)
 
 def build_password_reset_email(code: str) -> tuple[str, str]:
     safe_code = html.escape(code)
@@ -125,19 +124,16 @@ async def send_password_reset_email(
 ) -> str:
     html_body, text_body = build_password_reset_email(code)
 
-    mail = mt.Mail(
-      sender=mt.Address(
-        email="hello@demomailtrap.co",
-        name="Repo Lens",
-      ),
-      to=[mt.Address(email=recipient_email)],
-      subject="Your Password Reset Code",
-      text=text_body,
-      html=html_body,
-    )
+    email = (EmailBuilder()
+      .from_email(MAILERSEND_DOMAIN_NAME, "Repo Lens")
+      .to_many([{"email": recipient_email}])
+      .subject("Your Password Reset Code")
+      .html(html_body)
+      .text(text_body)
+    .build())
 
     try:
-      result = await run_in_threadpool(client.send, mail)
+      result = await run_in_threadpool(ms.emails.send, email)
 
       message_ids = result.get("message_ids", [])
       if message_ids:
