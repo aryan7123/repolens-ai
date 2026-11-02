@@ -1,6 +1,5 @@
 
 import { getToken, clearToken } from "./session";
-import { redirect } from "next/navigation";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL;
 
@@ -32,24 +31,12 @@ export async function api<T>(
 
   const data = await res.json().catch(() => null);
 
-  if (
-    res.status === 401 &&
-    token &&
-    !normalizedPath.startsWith("/auth")
-  ) {
+  // Clear expired or invalid authentication
+  if (res.status === 401 && token) {
     clearToken();
-    redirect("/login");
   }
 
   if (!res.ok) {
-    console.error("API Error:", {
-      url,
-      path: normalizedPath,
-      status: res.status,
-      method: body !== undefined ? "POST" : "GET",
-      data,
-    });
-
     const detail = data?.detail;
 
     throw new Error(

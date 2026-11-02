@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 import { api } from "@/lib/api";
-import { savePendingEmail } from "@/lib/session";
+import { savePendingEmail, saveToken } from "@/lib/session";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
@@ -24,19 +24,52 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   const submit = useMutation({
     mutationFn: async () => {
-      if (isSignup && !form.name) return Promise.reject({ message: "Name is required" })
-      if (!form.email) return Promise.reject({ message: "Email is required" })
-      if (!form.password) return Promise.reject({ message: "Password is required" })
+      if (isSignup && !form.name.trim()) {
+        throw new Error("Name is required");
+      }
 
-      return api<{ message: string; access_token: string; }>(isSignup ? "/auth/register" : "/auth/login", form);
+      if (!form.email.trim()) {
+        throw new Error("Email is required");
+      }
+
+      if (!form.password) {
+        throw new Error("Password is required");
+      }
+
+      return api<{
+        message: string;
+        access_token?: string;
+      }>(
+        isSignup ? "/auth/register" : "/auth/login",
+        isSignup
+          ? form
+          : {
+            email: form.email,
+            password: form.password,
+          }
+      );
     },
-    onSuccess: () => {
+
+    onSuccess: (data) => {
       savePendingEmail(form.email);
-      setTimeout(() => {
-        if(isSignup) {
-          router.push("/email-verification");
-        }
-      }, 2000);
+
+      // Signup: redirect to email verification
+      if (isSignup) {
+        router.push("/email-verification");
+        return;
+      }
+
+      // Login: save JWT token
+      if (!data.access_token) {
+        submit.reset();
+        return;
+      }
+
+      saveToken(data.access_token);
+
+      // Redirect to dashboard
+      router.replace("/dashboard");
+      router.refresh();
     },
   });
 
