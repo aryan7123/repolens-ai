@@ -11,16 +11,12 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 MAILTRAP_API_KEY = os.getenv("MAILTRAP_API_KEY")
-IS_SANDBOX = os.getenv("MAILTRAP_USE_SANDBOX", "true").lower() == "true"
-INBOX_ID = os.getenv("MAILTRAP_INBOX_ID")
 
 if not MAILTRAP_API_KEY:
   raise RuntimeError("MAILTRAP_API_KEY is not configured")
 
 client = mt.MailtrapClient(
   token=MAILTRAP_API_KEY,
-  sandbox=IS_SANDBOX,
-  inbox_id=INBOX_ID
 )
 
 def build_password_reset_email(code: str) -> tuple[str, str]:
