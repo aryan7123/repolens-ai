@@ -1,9 +1,12 @@
 "use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useArchitecture } from "@/hooks/use-analysis";
+import { useSelectedRepo } from "@/hooks/use-selected-repos";
 
 export default function ArchitecturePage() {
-  const { data, isLoading } = useArchitecture();
+  const { repoId } = useSelectedRepo();
+  const { data, isLoading } = useArchitecture(repoId);
 
   return (
     <div className="space-y-8">
@@ -11,7 +14,6 @@ export default function ArchitecturePage() {
 
       {isLoading && <div className="h-32 animate-pulse rounded-lg bg-muted" />}
 
-      {/* Layers stack on mobile and sit in a row on desktop. The arrow rotates with them. */}
       <div className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
         {data?.layers.map((layer, i) => (
           <div key={layer.name} className="flex flex-col items-center gap-2 md:flex-1 md:flex-row">
@@ -29,12 +31,16 @@ export default function ArchitecturePage() {
           <CardHeader><CardTitle>Bottlenecks</CardTitle></CardHeader>
           <CardContent>
             <ul className="divide-y">
-              {data.bottlenecks.map((b) => (
-                <li key={b.title} className="py-3">
-                  <p className="font-medium">{b.title}</p>
-                  <p className="text-sm text-muted-foreground">Evidence: {b.evidence}</p>
-                </li>
-              ))}
+              {data.bottlenecks.length > 0 ? (
+                data.bottlenecks.map((b) => (
+                  <li key={b.title} className="py-3">
+                    <p className="font-medium">{b.title}</p>
+                    <p className="text-sm text-muted-foreground">Evidence: {b.evidence}</p>
+                  </li>
+                ))
+              ) : (
+                <h4>No Bottlenecks Found</h4>
+              )}
             </ul>
           </CardContent>
         </Card>

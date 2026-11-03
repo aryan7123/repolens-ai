@@ -43,3 +43,19 @@ def get_files(owner: str, name: str, paths: list[str]) -> dict[str, str]:
             files[path] = res.text
             
     return files
+
+def list_pull_requests(owner: str, name: str) -> list[dict]:
+    res = _get(f"{API}/repos/{owner}/{name}/pulls?state=open&per_page=10")
+    if res is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Repository not found on GitHub (is it private?)")
+    return [{"number": p["number"], "title": p["title"], "author": p["user"]["login"]} for p in res.json()]
+
+
+def get_pull_request(owner: str, name: str, number: int) -> tuple[str, list[dict]]:
+    """Returns (title, changed files). Each file has filename and patch (the diff)."""
+    pr = _get(f"{API}/repos/{owner}/{name}/pulls/{number}")
+    if pr is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Pull request not found")
+    files = _get(f"{API}/repos/{owner}/{name}/pulls/{number}/files?per_page=100")
+    return pr.json()["title"], files.json()
+

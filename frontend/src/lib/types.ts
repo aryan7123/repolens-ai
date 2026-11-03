@@ -17,3 +17,16 @@ export type Report = {
   scores: { name: string; score: number }[];
   findings: Finding[];
 };
+
+export type PullRequestItem = {
+  number: number; 
+  title: string;
+  author: string;
+}
+
+export type PullRequestReview = {
+  number: number; 
+  title: string;
+  findings: Finding[];
+  note?: string
+}

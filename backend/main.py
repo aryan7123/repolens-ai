@@ -15,6 +15,7 @@ from routers import (
     forgot_password,
     verify_email,
     architecture,
+    pull_requests
 )
 
 load_dotenv()
@@ -53,6 +54,7 @@ app.include_router(docs.router)
 app.include_router(forgot_password.router)
 app.include_router(verify_email.router)
 app.include_router(architecture.router)
+app.include_router(pull_requests.router)
 
 
 @app.get("/")
