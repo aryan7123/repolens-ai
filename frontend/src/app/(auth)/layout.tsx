@@ -1,12 +1,21 @@
+import Image from "next/image";
+import DiffIllustration from "@/components/diff-illustration";
+
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="grid min-h-screen lg:grid-cols-2">
-      <section className="hidden flex-col justify-between bg-teal-900 p-12 text-teal-50 lg:flex">
-        <span className="text-3xl font-semibold">RepoLens</span>
-        <p className="max-w-md text-xl font-medium leading-snug">
-          Every finding comes with the file and line that backs it up.
-        </p>
-        <span className="text-sm text-teal-200">AI code review that shows its evidence.</span>
+    <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
+      <section className="flex-col justify-between bg-[#4338CA] p-12 text-white">
+        <div className="flex items-center gap-3">
+          <Image src="/logo.png" alt="" width={36} height={36} />
+          <span className="font-heading text-2xl font-bold">RepoLens</span>
+        </div>
+        <div className="space-y-8">
+          <DiffIllustration />
+          <p className="max-w-sm font-heading text-3xl font-semibold leading-tight">
+            Every finding points at the line that proves it.
+          </p>
+        </div>
+        <p className="text-sm whitespace-nowrap text-white/70 mt-5">Reads public GitHub repositories. Never writes to them.</p>
       </section>
       <section className="flex items-center justify-center p-6">{children}</section>
     </main>

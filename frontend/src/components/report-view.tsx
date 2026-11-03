@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import FindingList from "@/components/finding-list";
 import { useAnalyze, useReport } from "@/hooks/use-repos";
 
-const barColor = (n: number) => (n >= 80 ? "bg-teal-700" : n >= 65 ? "bg-yellow-500" : "bg-orange-500");
+const barColor = (n: number) => (n >= 80 ? "bg-primary" : n >= 65 ? "bg-accent" : "bg-destructive");
 
 export default function ReportView({ repoId }: { repoId: number }) {
     const { data, isLoading, error } = useReport(repoId);
@@ -45,10 +45,10 @@ export default function ReportView({ repoId }: { repoId: number }) {
                                 <CardContent className="pt-6">
                                     <div className="flex items-baseline justify-between">
                                         <span className="text-sm text-muted-foreground">{s.name}</span>
-                                        <span className="text-2xl font-semibold">{s.score}%</span>
+                                        <span className="font-heading text-4xl font-bold">{s.score}%</span>
                                     </div>
-                                    <div className="mt-3 h-2 rounded-full bg-muted">
-                                        <div className={`h-2 rounded-full ${barColor(s.score)}`} style={{ width: `${s.score}%` }} />
+                                    <div className="mt-3 h-3 border-2 border-foreground bg-muted">
+                                        <div className={`fill h-full ${barColor(s.score)}`} style={{ width: `${s.score}%` }} />
                                     </div>
                                 </CardContent>
                             </Card>

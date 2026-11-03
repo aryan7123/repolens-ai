@@ -8,7 +8,7 @@ export default function FindingList({ findings }: { findings: Finding[] }) {
     <ul className="divide-y">
       {findings.map((f) => (
         <li key={f.title} className="flex gap-3 py-3">
-          <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${color[f.level]}`} aria-label={label[f.level]} />
+          <span className={`mt-1.5 size-3 shrink-0 rounded-[2px] border-2 border-foreground ${color[f.level]}`} aria-label={label[f.level]} />
           <div>
             <p className="font-medium">{f.title}</p>
             <p className="text-sm text-muted-foreground">Evidence: {f.evidence}</p>

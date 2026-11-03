@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import Providers from "./providers";
 import "./globals.css";
 
-const font = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = { 
   title: "RepoLens", 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${font.className} bg-background text-foreground antialiased`}>
+      <body className={`${body.variable} ${display.variable} font-sans bg-background text-foreground antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
