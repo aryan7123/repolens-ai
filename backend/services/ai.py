@@ -48,9 +48,11 @@ def explain_code(code: str) -> ExplainResponse:
                 response_format={"type": "json_object"},
             )
             return ExplainResponse.model_validate(json.loads(chat.choices[0].message.content))
-        except (json.JSONDecodeError, ValidationError):
+        except (json.JSONDecodeError, ValidationError, BadRequestError):
+            logger.exception("Explain code attempt %s failed", attempt + 1)
             continue
         except GroqError:
+            logger.exception("Request Failed")
             break
 
     raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="AI service failed. Try again.")

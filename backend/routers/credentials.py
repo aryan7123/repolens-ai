@@ -80,11 +80,8 @@ def login(data: LoginCredentials, db: Session = Depends(get_db)):
     
     user = db.scalar(select(User).where(User.email == email))
     
-    if not user or not verify_password(password, user.password):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password"
-        )
+    if not user or not user.password or not verify_password(password, user.password):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
 
     if not user.is_email_verified:
         raise HTTPException(

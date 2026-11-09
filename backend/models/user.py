@@ -17,7 +17,7 @@ class User(Base):
         nullable=False,
     )
 
-    password: Mapped[str] = mapped_column(String(255), nullable=False)
+    password: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     verification_code: Mapped[str | None] = mapped_column(
         String(255),
