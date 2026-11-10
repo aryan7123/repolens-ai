@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const AUTH_PAGES = ["/login", "/signup", "/forgot-password", "/email-verification"];
+const AUTH_PAGES = ["/login", "/signup", "/forgot-password", "/email-verification", "/oauth/callback"];
 
 // Runs before every page request.
 export function proxy(request: NextRequest) {

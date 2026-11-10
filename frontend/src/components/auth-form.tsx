@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
@@ -11,6 +11,8 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { savePendingEmail, saveToken } from "@/lib/session";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
+
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
@@ -131,6 +133,15 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {isSignup ? "Log in" : "Create an account"}
         </Link>
       </p>
+
+      <div className="grid grid-cols-2 gap-3 mt-5">
+        <Link href={`${API}/auth/google/login`} className={buttonVariants({ variant: "outline" })}>
+          Google
+        </Link>
+        <Link href={`${API}/auth/github/login`} className={buttonVariants({ variant: "outline" })}>
+          GitHub
+        </Link>
+      </div>
     </div>
   );
 }

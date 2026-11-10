@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.sessions import SessionMiddleware
 
 from routers import (
     credentials,
@@ -15,7 +16,8 @@ from routers import (
     forgot_password,
     verify_email,
     architecture,
-    pull_requests
+    pull_requests,
+    oauth
 )
 
 load_dotenv()
@@ -23,6 +25,7 @@ load_dotenv()
 FRONTEND_URL = os.getenv("FRONTEND_URL", "")
 VERCEL_URL = os.getenv("VERCEL_URL", "")
 GITHUB_API = os.getenv("GITHUB_API", "")
+SESSION_SECRET = os.getenv("OAUTH_SESSION_SECRET", "")
 
 app = FastAPI(
     title="Repolens AI",
@@ -32,7 +35,7 @@ app = FastAPI(
 
 allowed_origins = [
     origin.strip().rstrip("/")
-    for origin in [FRONTEND_URL, VERCEL_URL, GITHUB_API, "http://localhost:3000"]
+    for origin in [FRONTEND_URL, VERCEL_URL, GITHUB_API]
     if origin and origin.strip()
 ]
 
@@ -42,6 +45,11 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+)
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SESSION_SECRET
 )
 
 app.include_router(credentials.router)
@@ -55,7 +63,7 @@ app.include_router(forgot_password.router)
 app.include_router(verify_email.router)
 app.include_router(architecture.router)
 app.include_router(pull_requests.router)
-
+app.include_router(oauth.router)
 
 @app.get("/")
 def root():
