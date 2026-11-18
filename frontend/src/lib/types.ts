@@ -30,3 +30,8 @@ export type PullRequestReview = {
   findings: Finding[];
   note?: string
 }
+
+export type HistoryPoint = { 
+  analyzed_at: string; 
+  scores: { name: string; score: number }[] 
+};

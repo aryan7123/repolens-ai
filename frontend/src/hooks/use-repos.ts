@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import type { Repo, Report } from "@/lib/types";
+import type { Repo, Report, HistoryPoint } from "@/lib/types";
 
 // GET /repos
 export function useRepos() {
@@ -33,7 +33,17 @@ export function useAnalyze(repoId: number) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => api<Report>(`/repos/${repoId}/analyze`, {}),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["report", repoId] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["report", repoId] });
+      queryClient.invalidateQueries({ queryKey: ["history", repoId] });
+    },
+  });
+}
+
+// POST /repos/{id}/history
+export function useHistory(repoId: number) {
+  return useQuery({
+    queryKey: ["history", repoId],
+    queryFn: () => api<HistoryPoint[]>(`/repos/${repoId}/history`),
   });
 }

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import FindingList from "@/components/finding-list";
 import { useAnalyze, useReport } from "@/hooks/use-repos";
+import ScoreTrend from "./score-trend";
 
 const barColor = (n: number) => (n >= 80 ? "bg-primary" : n >= 65 ? "bg-accent" : "bg-destructive");
 
@@ -54,6 +55,8 @@ export default function ReportView({ repoId }: { repoId: number }) {
                             </Card>
                         ))}
                     </section>
+
+                    <ScoreTrend repoId={repoId}/>
 
                     <Card>
                         <CardHeader><CardTitle>Findings</CardTitle></CardHeader>

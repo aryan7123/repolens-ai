@@ -28,4 +28,9 @@ class ReportPageResponse(BaseModel):
     repo: RepositoriesResponse
     report: ReportResponse | None
     
+class HistoryPoint(BaseModel):
+    analyzed_at: datetime
+    scores: list[Score]
+
+    model_config = ConfigDict(from_attributes=True)
     
