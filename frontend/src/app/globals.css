@@ -85,6 +85,10 @@
 
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
+@media print {
+  .dark { --background:#fff; --foreground:#16161D; --card:#fff; --card-foreground:#16161D; --muted:#E6E6DF; --muted-foreground:#5B5B66; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }

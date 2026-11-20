@@ -13,5 +13,6 @@ class Repository(Base):
     url: Mapped[str] = mapped_column(String(500))
     owner: Mapped[str] = mapped_column(String(255))
     name: Mapped[str] = mapped_column(String(255))
+    share_token: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     

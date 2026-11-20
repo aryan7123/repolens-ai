@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import FindingList from "@/components/finding-list";
 import { useAnalyze, useReport } from "@/hooks/use-repos";
 import ScoreTrend from "./score-trend";
+import ShareControls from "./share-controls";
 
 const barColor = (n: number) => (n >= 80 ? "bg-primary" : n >= 65 ? "bg-accent" : "bg-destructive");
 
@@ -21,13 +22,16 @@ export default function ReportView({ repoId }: { repoId: number }) {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-semibold">{repo.owner}/{repo.name}</h1>
+
+                    {report && <ShareControls repo={repo} report={report}/>}
+
                     {report && (
                         <p className="text-sm text-muted-foreground">
                             {report.file_count} files · {report.route_count} routes · analyzed {new Date(report.analyzed_at).toLocaleString()}
                         </p>
                     )}
                 </div>
-                <Button onClick={() => analyze.mutate()} disabled={analyze.isPending}>
+                <Button className="print:hidden" onClick={() => analyze.mutate()} disabled={analyze.isPending}>
                     {analyze.isPending ? "Analyzing…" : report ? "Re-run analysis" : "Run analysis"}
                 </Button>
             </div>

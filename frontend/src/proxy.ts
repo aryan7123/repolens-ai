@@ -8,6 +8,8 @@ export function proxy(request: NextRequest) {
   const isLoggedIn = request.cookies.has("token");
   const isAuthPage = AUTH_PAGES.includes(pathname);
 
+  if (pathname.startsWith("/shared/")) return NextResponse.next();
+
   // Logged out + protected page -> login
   if (!isLoggedIn && !isAuthPage) {
     return NextResponse.redirect(new URL("/login", request.url));

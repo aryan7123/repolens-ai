@@ -47,3 +47,21 @@ export function useHistory(repoId: number) {
     queryFn: () => api<HistoryPoint[]>(`/repos/${repoId}/history`),
   });
 }
+
+export function useShare(repoId: number) {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: ["report", repoId] });
+  
+  return {
+    share: useMutation({ mutationFn: () => api<Repo>(`/repos/${repoId}/share`, {}), onSuccess: refresh }),
+    unshare: useMutation({ mutationFn: () => api<Repo>(`/repos/${repoId}/unshare`, {}), onSuccess: refresh }),
+  };
+}
+
+export function useSharedReport(token: string) {
+  return useQuery({
+    queryKey: ["shared", token],
+    queryFn: () => api<{ repo: Repo; report: Report | null }>(`/shared/${token}`),
+    retry: false,
+  });
+}

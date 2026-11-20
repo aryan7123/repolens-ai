@@ -7,6 +7,7 @@ export type Repo = {
   url: string;
   owner: string;
   name: string;
+  share_token: string | null;
   created_at: string;
 };
 

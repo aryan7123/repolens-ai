@@ -17,6 +17,7 @@ from routers import (
     verify_email,
     architecture,
     pull_requests,
+    share,
     oauth
 )
 
@@ -64,6 +65,8 @@ app.include_router(verify_email.router)
 app.include_router(architecture.router)
 app.include_router(pull_requests.router)
 app.include_router(oauth.router)
+app.include_router(share.router)
+
 
 @app.get("/")
 def root():
