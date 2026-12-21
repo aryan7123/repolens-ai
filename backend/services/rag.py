@@ -14,11 +14,13 @@ def chunk_file(path: str, text: str, size: int = 40, overlap: int = 5) -> list[d
     """Cut a file into pieces of 40 lines that overlap by 5, remembering the line numbers."""
     lines = text.splitlines()
     chunks = []
+    
     for start in range(0, len(lines), size - overlap):
         part = lines[start:start + size]
         if "".join(part).strip():
             chunks.append({"path": path, "start_line": start + 1, "end_line": start + len(part), "content": "\n".join(part)})
         if start + size >= len(lines):
             break
+
     return chunks
 

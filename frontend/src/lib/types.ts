@@ -20,19 +20,23 @@ export type Report = {
 };
 
 export type PullRequestItem = {
-  number: number; 
+  number: number;
   title: string;
   author: string;
-}
+};
 
 export type PullRequestReview = {
-  number: number; 
+  number: number;
   title: string;
   findings: Finding[];
-  note?: string
-}
-
-export type HistoryPoint = { 
-  analyzed_at: string; 
-  scores: { name: string; score: number }[] 
+  note?: string;
 };
+
+export type HistoryPoint = {
+  analyzed_at: string;
+  scores: { name: string; score: number }[];
+};
+
+export type Source = { path: string; start_line: number; end_line: number };
+
+export type Answer = { answer: string; sources: Source[] };

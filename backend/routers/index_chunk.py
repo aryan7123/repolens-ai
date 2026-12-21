@@ -19,6 +19,7 @@ router = APIRouter(prefix="/repos", tags=["Index Chunk"])
 @router.post("/{repo_id}/index", dependencies=[Depends(rate_limit("index", 3, 3600))])
 def index_repo(repo_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     repo = get_user_repo(db, repo_id, user)
+    
     try:
         paths = analyze.clean(github.get_file_paths(repo.owner, repo.name))
         wanted = [p for p in paths if p.endswith(INDEX_EXT)][:100]
