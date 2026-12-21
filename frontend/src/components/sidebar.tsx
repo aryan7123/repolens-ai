@@ -17,6 +17,7 @@ const links = [
   { href: "/tests", label: "Generate tests" },
   { href: "/docs", label: "Generate docs" },
   { href: "/debug", label: "Debug an error" },
+  { href: "/ask", label: "Ask a repo" },
 ];
 
 function SidebarContent() {
