@@ -22,7 +22,7 @@ def ask_repo(repo_id: int, data: AskRequest, db: Session = Depends(get_db), user
     question = data.question.strip()
 
     if not question or len(question) > 500:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Ask a question (max 500 characters)")
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Ask a question (max 500 characters)")
 
     top = db.scalars(
         select(Chunk)
@@ -32,7 +32,7 @@ def ask_repo(repo_id: int, data: AskRequest, db: Session = Depends(get_db), user
     ).all()
     
     if not top:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Index this repository first")
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Index this repository first")
 
     return {
         "answer": ai.answer_question(question, top),

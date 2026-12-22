@@ -25,7 +25,7 @@ def index_repo(repo_id: int, db: Session = Depends(get_db), user: User = Depends
         wanted = [p for p in paths if p.endswith(INDEX_EXT)][:100]
         files = github.get_files(repo.owner, repo.name, wanted)
     except httpx.HTTPError:
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "Could not reach GitHub")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not reach GitHub")
 
     chunks = [c for path, text in files.items() for c in rag.chunk_file(path, text[:20000])]
     vectors = rag.embed([f"{c['path']}\n{c['content']}" for c in chunks])   # the path helps matching

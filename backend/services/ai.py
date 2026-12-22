@@ -182,10 +182,10 @@ def answer_question(question: str, chunks: list) -> str:
         )
     except GroqError:
         logger.exception("Groq request failed")
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "AI service failed. Try again.")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="AI service failed. Try again.")
 
     answer = (chat.choices[0].message.content or "").strip()
     if not answer:   # a reasoning model can run out of tokens and return nothing
-        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "AI service failed. Try again.")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="AI service failed. Try again.")
 
     return answer
