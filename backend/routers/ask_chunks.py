@@ -8,7 +8,7 @@ from services import ai
 from auth.auth import get_current_user
 from services.rate_limit import rate_limit
 from services.repos import get_user_repo
-from services.rag import rag
+from services import rag
 from pydantic import BaseModel
 
 class AskRequest(BaseModel):

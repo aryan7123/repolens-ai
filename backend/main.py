@@ -18,7 +18,9 @@ from routers import (
     architecture,
     pull_requests,
     share,
-    oauth
+    oauth,
+    index_chunk,
+    ask_chunks
 )
 
 load_dotenv()
@@ -66,6 +68,8 @@ app.include_router(architecture.router)
 app.include_router(pull_requests.router)
 app.include_router(oauth.router)
 app.include_router(share.router)
+app.include_router(index_chunk.router)
+app.include_router(ask_chunks.router)
 
 
 @app.get("/")
