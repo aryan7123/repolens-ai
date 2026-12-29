@@ -7,6 +7,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from routers import (
     credentials,
+    settings,
     repositories,
     reports,
     explain,
@@ -56,6 +57,7 @@ app.add_middleware(
 )
 
 app.include_router(credentials.router)
+app.include_router(settings.router)
 app.include_router(repositories.router)
 app.include_router(reports.router)
 app.include_router(explain.router)
