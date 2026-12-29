@@ -6,6 +6,7 @@ const BASE = process.env.NEXT_PUBLIC_API_URL;
 export async function api<T>(
   path: string,
   body?: unknown,
+  method?: "PATCH" | "DELETE",
 ): Promise<T> {
   if (!BASE) {
     throw new Error("NEXT_PUBLIC_API_URL is not configured");
@@ -20,7 +21,7 @@ export async function api<T>(
   const url = `${BASE.replace(/\/+$/, "")}${normalizedPath}`;
 
   const res = await fetch(url, {
-    method: body !== undefined ? "POST" : "GET",
+    method: method ?? (body !== undefined ? "POST" : "GET"),
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),

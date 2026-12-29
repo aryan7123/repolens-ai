@@ -40,3 +40,11 @@ export type HistoryPoint = {
 export type Source = { path: string; start_line: number; end_line: number };
 
 export type Answer = { answer: string; sources: Source[] };
+
+export type Me = {
+  id: number;
+  name: string;
+  email: string;
+  is_email_verified: boolean;
+  has_password: boolean;
+};
